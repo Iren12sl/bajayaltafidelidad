@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Validador de Llaves</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Comprobador de Secuencias</h1>
+    <p>Ingresa una cadena con { y } para validar</p>
+  </header>
+
+  <main>
+    <section class="formulario">
+      <label for="entrada">Secuencia:</label>
+      <input type="text" id="entrada" placeholder="Ejemplo: {}{}{{}}">
+      <button onclick="validar()">Comprobar</button>
+    </section>
+
+    <section id="resultado" class="resultado"></section>
+  </main>
+
+  <footer>
+    <small>Facultad de Ingeniería en Sistemas - Prototipo Alta Fidelidad</small>
+  </footer>
+
+  <script>
+    function validar() {
+      const secuencia = document.getElementById("entrada").value;
+      let balance = 0;
+      for (let c of secuencia) {
+        if (c === "{") balance++;
+        else if (c === "}") balance--;
+        if (balance < 0) break;
+      }
+      const resultado = document.getElementById("resultado");
+      if (balance === 0) {
+        resultado.textContent = "✅ Secuencia Correcta";
+        resultado.className = "resultado correcto";
+      } else {
+        resultado.textContent = "❌ Secuencia Incorrecta";
+        resultado.className = "resultado incorrecto";
+      }
+    }
+  </script>
+</body>
+</html>
